@@ -18,13 +18,13 @@ Mako       1.4.3
 MarkupSafe 3.0.4
 meson      1.12.1
 pip        26.3
-PyYAML     6.0.3
+PyYAML     6.0.4
 setuptools 84.2.1
 
 CMake 4.5.1
 Ninja 1.13.2
 LLVM 23.1.6
-SPIRV Tools 2026.4.1
+SPIRV Tools 2026.5.1
 flex 2.6.4
 Bison 3.8.2
 pkgconf 3.0.11
@@ -33,7 +33,7 @@ OpenCLonD3D12 ICD 2026.09.14
 libva 2.24.1
 VA-API 1.24.0
 DirectX headers 1.620.2
-zstd 1.5.7
+zstd 1.6.0
 Mesa-libclc 22.1.8.3
 
 MSYS2 environment
@@ -59,7 +59,7 @@ getent 2.18.90-6
 gettext 0.22.5-1
 gmp 6.3.0-2
 gnupg 2.4.9-3
-grep 1~3.0-7
+grep 1~3.12-1
 gzip 1.15-1
 inetutils 2.8-1
 info 7.2-4
@@ -78,7 +78,7 @@ libhogweed 4.0-1
 libiconv 1.19.1-1
 libidn2 2.3.8-1
 libintl 0.22.5-1
-libksba 1.8.1-1
+libksba 1.9.1-1
 liblz4 1.11.1-1
 liblzma 5.8.4-1
 libnettle 4.0-1
@@ -88,7 +88,6 @@ libngtcp2 1.26.0-2
 libnpth 1.8-1
 libopenssl 4.1.0-1
 libp11-kit 0.26.6-1
-libpcre 8.45-5
 libpcre2_8 10.49-1
 libpsl 0.23.2-2
 libreadline 8.3.006-2
@@ -110,7 +109,7 @@ ncurses 6.6-2
 nettle 4.0-1
 openssl 4.1.0-1
 p11-kit 0.26.6-1
-pacman 6.1.0-30
+pacman 6.1.0-31
 pacman-contrib 1.13.1-2
 pacman-mirrors 20260129-1
 patch 2.8.1-1
