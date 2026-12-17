@@ -19,6 +19,7 @@
 @find /i /c "t/d3d12t" "%devroot%\clon12\cmakelists.txt" >nul 2>&1
 @if %ERRORLEVEL%==0 (
 @if %haswdk%==0 set canclon12=0
+@call "%devroot%\%projectname%\buildscript\modules\nuget.cmd"
 @if %nugetstate%==0 set canclon12=0
 )
 

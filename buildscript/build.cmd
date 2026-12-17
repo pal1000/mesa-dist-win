@@ -70,10 +70,9 @@
 @rem Build throttle.
 @call "%devroot%\%projectname%\buildscript\modules\throttle.cmd"
 
-@rem If using MSVC check for additional dependencies: cmake, ninja and nuget.
+@rem If using MSVC check for additional dependencies: cmake and ninja
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\cmake.cmd"
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\ninja.cmd"
-@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\nuget.cmd"
 
 @rem If using MSVC do LLVM build.
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\llvm.cmd"
@@ -88,6 +87,7 @@
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\pkg-config.cmd"
 
 @rem If using MSVC do CLonD3D12 build
+@IF %toolchain%==msvc set nugetstate=0
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\clon12.cmd"
 
 @rem If using MSVC do SPIR-V Tools build

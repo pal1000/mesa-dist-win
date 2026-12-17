@@ -1,14 +1,14 @@
 [wrap-file]
-directory = zlib-1.3.2
-source_url = https://zlib.net/zlib-1.3.2.tar.xz
-source_fallback_url = https://wrapdb.mesonbuild.com/v2/zlib_1.3.2-1/get_source/zlib-1.3.2.tar.xz
-source_filename = zlib-1.3.2.tar.xz
-source_hash = d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
-patch_filename = zlib_1.3.2-1_patch.zip
-patch_url = https://wrapdb.mesonbuild.com/v2/zlib_1.3.2-1/get_patch
-patch_fallback_url = https://github.com/mesonbuild/wrapdb/releases/download/zlib_1.3.2-1/zlib_1.3.2-1_patch.zip
-patch_hash = 5ae7a2e92f823df118cfb8c1b23d94e3117864392b3446581d669049b2fba6dd
-wrapdb_version = 1.3.2-1
+directory = zlib-1.4
+source_url = https://www.zlib.net/zlib-1.4.tar.gz
+source_fallback_url = https://wrapdb.mesonbuild.com/v2/zlib_1.4-1/get_source/zlib-1.4.tar.xz
+source_filename = zlib-1.4.tar.xz
+source_hash = 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
+patch_filename = zlib_1.4-1_patch.zip
+patch_url = https://wrapdb.mesonbuild.com/v2/zlib_1.4-1/get_patch
+patch_fallback_url = https://github.com/mesonbuild/wrapdb/releases/download/zlib_1.4-1/zlib_1.4-1_patch.zip
+patch_hash = 29a07fc21624d184760c9e0add962f0804495340cc3d23824f64d7cac5001f79
+wrapdb_version = 1.4-1
 
 [provide]
 dependency_names = zlib

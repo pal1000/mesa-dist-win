@@ -162,7 +162,7 @@ set "exitloop="
 @set exitloop=1
 @for /f delims^=^ eol^= %%a in ('dir /b /a^:d "%devroot%\mesa\subprojects\DirectX-Header*" 2^>^&1') do @IF EXIST "%devroot%\mesa\subprojects\%%~nxa\CMakeLists.txt" for /f tokens^=1^-2^ eol^= %%b IN ('type "%devroot%\mesa\subprojects\%%~nxa\CMakeLists.txt"') DO @if /I "%%b"=="version" if defined exitloop (
 @IF %toolchain%==msvc echo DirectX headers %%c>>"%devroot%\%projectname%\buildinfo\msvc.txt"
-@IF NOT %toolchain%==msvc echo DirectX headers %%c>>"%devroot%\%projectname%\buildinfo\mingw.txt"
+@IF NOT %toolchain%==msvc echo DirectX headers MINGW32 %%c>>"%devroot%\%projectname%\buildinfo\mingw.txt"
 @set "exitloop="
 )
 

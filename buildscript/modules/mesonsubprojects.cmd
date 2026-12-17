@@ -19,7 +19,7 @@
 @for /f tokens^=2^ delims^=/^ eol^= %%a in ('git symbolic-ref --short refs/remotes/origin/HEAD 2^>^&^1') do @git checkout %%a
 @git pull -f --progress --tags --recurse-submodules origin
 @IF %intmesaver% LSS 26258 git checkout v1.619.5
-@IF %intmesaver% GEQ 26258 git checkout v1.620.2
+@IF %intmesaver% GEQ 26258 git checkout v1.621.0
 @cd "%devroot%\mesa"
 )
 @if %gitstate% GTR 0 echo.
