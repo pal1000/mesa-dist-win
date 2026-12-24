@@ -4,8 +4,8 @@ Windows 10.0.26100
 Ressource Hacker 5.2.8.448
 7-Zip 26.06 ultra compression
 Git 2.56.1.2
-LunarG Vulkan SDK 1.4.363.1
-Visual Studio Build Tools 2026 v18.13.0
+LunarG Vulkan SDK 1.4.370.0
+Visual Studio Build Tools 2026 v18.13.2
 Visual Studio C/C++ toolset 14.44.35207
 Windows SDK 10.1.28000.3231
 Windows Driver Kit 10.1.28000.3231
@@ -15,14 +15,14 @@ Python packages
 ---------------
 Mako       1.4.3
 MarkupSafe 3.0.4
-meson      1.12.1
+meson      1.13.1
 pip        26.3.1
 PyYAML     6.0.5
 setuptools 84.2.1
 
-CMake 4.5.1
+CMake 4.5.2
 Ninja 1.13.2
-LLVM 23.1.7
+LLVM 23.1.8
 SPIRV Tools 2026.5.1
 flex 2.6.4
 Bison 3.8.2
@@ -71,41 +71,41 @@ libcurl 8.24.0-2
 libffi 3.8.3-1
 libgcrypt 1.12.5-1
 libgettextpo 0.22.5-1
-libgnutls 3.8.14-1
-libgpg-error 1.61-1
-libhogweed 4.0-1
+libgnutls 3.8.14-2
+libgpg-error 1.62-1
+libhogweed 4.0-2
 libiconv 1.19.1-1
 libidn2 2.3.8-1
 libintl 0.22.5-1
-libksba 1.9.1-1
+libksba 1.9.2-1
 liblz4 1.11.1-1
 liblzma 5.8.5-1
-libnettle 4.0-1
+libnettle 4.0-2
 libnghttp2 1.71.0-2
 libnghttp3 1.19.0-1
 libngtcp2 1.26.0-2
 libnpth 1.8-1
 libopenssl 4.1.1-2
 libp11-kit 0.26.6-1
-libpcre2_8 10.49-1
+libpcre2_8 10.50-1
 libpsl 0.23.3-2
 libreadline 8.3.006-2
 libsqlite 3.55.0-1
-libssh2 1.11.1-2
-libtasn1 4.21.0-1
+libssh2 1.11.1-3
+libtasn1 4.21.0-2
 libunistring 1.5-1
 libutil-linux 2.42.4-1
 libxcrypt 4.5.2-1
 libzstd 1.6.0-1
 m4 1.4.21-1
-mintty 1~3.8.3-1
+mintty 1~3.8.4-1
 mpfr 4.2.2-2
 msys2-keyring 1~20261203-1
 msys2-launcher 1.5-3
 msys2-runtime 3.6.12-1
-nano 9.3-1
+nano 9.4-1
 ncurses 6.6-2
-nettle 4.0-1
+nettle 4.0-2
 openssl 4.1.1-2
 p11-kit 0.26.6-1
 pacman 6.1.0-34
@@ -119,8 +119,8 @@ tar 1.35-3
 time 1.10-1
 tzcode 2026f-1
 util-linux 2.42.4-1
-wget 1.25.0-7
-which 2.25-1
+wget 1.25.0-8
+which 2.26-1
 xz 5.8.5-1
 zlib 1.4-1
 zstd 1.6.0-1
