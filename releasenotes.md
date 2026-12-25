@@ -1,3 +1,5 @@
+### Build script
+- Unattended configuration cleanup.
 # 26.3.3
 - Updated Mesa3D to [26.3.3](https://gitlab.freedesktop.org/mesa/mesa/-/blob/26.3/docs/relnotes/26.3.3.rst?ref_type=heads&plain=0).
 # 26.3.2

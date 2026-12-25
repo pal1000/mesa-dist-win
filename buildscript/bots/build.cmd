@@ -13,7 +13,6 @@
 @set virgl=y
 @set dozenmsvk=y
 @set vulkanlayers=y
-@set d3d10umd=y
 @set gles=y
 @set buildvaapi=y
 @set buildpatentedcodecs=y
