@@ -1,1 +1,0 @@
-@set cpuchoice=2
