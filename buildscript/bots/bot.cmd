@@ -1,5 +1,5 @@
 @rem MSVC relwithdebuginfo
-@cd %~dp0
+@cd "%~dp0"
 @call clone.cmd
 @call msvc.cmd
 @call relwithdebuginfo.cmd

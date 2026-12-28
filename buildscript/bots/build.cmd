@@ -25,3 +25,4 @@
 @set dist=y
 @set mesabldrev=0
 @call "%~dp0..\build.cmd"
+@cd "%~dp0"
