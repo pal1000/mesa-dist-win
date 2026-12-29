@@ -1,1 +1,0 @@
-@IF %selecttoolchain%==2 IF %cpuchoice%==1 %*
