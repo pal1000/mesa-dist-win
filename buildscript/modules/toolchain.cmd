@@ -28,7 +28,8 @@ set msvcversions[!totalmsvc!]=%%a
 set /a msvccount+=1
 set msvcnames[!msvccount!]=%%a
 )
-@cls
+@if %botmode% LEQ 0 cls
+@if %botmode% GTR 0 echo.
 @echo Available compile toolchains
 @IF %totalmsvc% GTR 0 FOR /L %%a IN (1,1,%totalmsvc%) do @echo %%a.!msvcnames[%%a]! v!msvcversions[%%a]!
 @IF EXIST "%msysloc%" echo %totaltoolchains%. MSYS2 Mingw-w64
