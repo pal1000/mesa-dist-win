@@ -41,3 +41,23 @@
 @call retry.cmd 2
 @call build.cmd
 @call distribution-packager.cmd
+
+@rem MinGW release
+@call llvmon.cmd
+@call release.cmd
+@call retry.cmd 0
+@call skipenvdump.cmd
+@call useclang.cmd
+@if /I %PROCESSOR_ARCHITECTURE%==ARM64 set cpuchoice=3
+@if /I %PROCESSOR_ARCHITECTURE%==ARM64 call build.cmd
+@if /I NOT %PROCESSOR_ARCHITECTURE%==X86 set cpuchoice=2
+@if /I NOT %PROCESSOR_ARCHITECTURE%==X86 call build.cmd
+@set cpuchoice=1
+@call dontuseclang.cmd
+@call envdump.cmd
+@call llvmoff.cmd
+
+@rem Assume vaon12 GCC build only suceeds on second try.
+@call retry.cmd 2
+@call build.cmd
+@call distribution-packager.cmd
