@@ -35,25 +35,22 @@
 @rem Analyze environment. Get each dependency status: 0=missing, 1=standby/load manually in PATH, 2=cannot be unloaded.
 @rem Not all dependencies can have all these states.
 
-@rem Version control
-@call "%devroot%\%projectname%\buildscript\modules\git.cmd"
-
 @rem Look for MSYS2 build environment
 @call "%devroot%\%projectname%\buildscript\modules\msys.cmd"
 
 @rem Search for compiler toolchain. Hard fail if none found
 @call "%devroot%\%projectname%\buildscript\modules\toolchain.cmd"
 
-@rem Select target architecture
-@call "%devroot%\%projectname%\buildscript\modules\abi.cmd"
+@rem MSVC: Select C/C++ toolset
+@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\msvcpp.cmd"
 
 @rem Locate Windows SDK even when building with MinGW
 @call "%devroot%\%projectname%\buildscript\modules\winsdkloc.cmd"
 @call "%devroot%\%projectname%\buildscript\modules\winsdk.cmd"
 @rem call "%devroot%\%projectname%\buildscript\modules\wdk.cmd"
 
-@rem MSVC: Select C/C++ toolset
-@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\msvcpp.cmd"
+@rem Version control
+@call "%devroot%\%projectname%\buildscript\modules\git.cmd"
 
 @rem Verify if out of tree patches can be applied.
 @call "%devroot%\%projectname%\buildscript\modules\patching.cmd"
@@ -73,6 +70,9 @@
 @rem If using MSVC check for additional dependencies: cmake and ninja
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\cmake.cmd"
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\ninja.cmd"
+
+@rem Select target architecture
+@call "%devroot%\%projectname%\buildscript\modules\abi.cmd"
 
 @rem If using MSVC do LLVM build.
 @IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\llvm.cmd"
