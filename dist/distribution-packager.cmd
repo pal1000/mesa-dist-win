@@ -53,7 +53,8 @@
 @IF EXIST ..\..\mesa\VERSION echo.
 @IF NOT EXIST ..\..\mesa\VERSION call ..\bin\modules\prompt.cmd mesaver "Enter Mesa3D version:"
 
-@call ..\bin\modules\prompt.cmd mesarev "Enter distribution revision (leave blank if first):"
+@IF "%botmode%"=="0" call ..\bin\modules\prompt.cmd mesarev "Enter distribution revision (leave blank if first):"
+@IF "%botmode%"=="-1" call ..\bin\modules\prompt.cmd mesarev "Enter distribution revision (leave blank if first):"
 
 @IF %buildtype%==debug echo Creating mesa-dist-win MinGW debug package...
 @if %msvclibs% GTR 0 echo Creating mesa-dist-win MSVC release package...

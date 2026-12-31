@@ -2,7 +2,9 @@
 - Unattended configuration cleanup;
 - Unattended mode: Finalize artifacts creation;
 - Unattended mode: Do not clear screen when listing installed toolchains;
-- throttle/default: Take available RAM into consideration.
+- Throttle/default: Take available RAM into consideration.
+### Distribution packager
+- Unattended mode: Avoid mesarev undefined variable warning.
 # 26.3.3
 - Updated Mesa3D to [26.3.3](https://gitlab.freedesktop.org/mesa/mesa/-/blob/26.3/docs/relnotes/26.3.3.rst?ref_type=heads&plain=0).
 # 26.3.2
