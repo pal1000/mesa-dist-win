@@ -4,6 +4,7 @@
 @for /f tokens^=* %%a IN ('dir /B /A^:D "%winsdkloc%\bin" 2^>nul') DO @IF EXIST "%winsdkloc%\include\%%a\um\Windows.h" (
 @set /a winsdkcount+=1
 @IF NOT "%vsdump%"=="1" if !winsdkcount! EQU 1 echo Select Windows SDK installation
+@IF "%vsdump%"=="1" if !winsdkcount! EQU 1 echo Listing Windows SDK installations
 @echo !winsdkcount!. %%a
 @IF NOT "%vsdump%"=="1" set winsdk[!winsdkcount!]=%%a
 )

@@ -33,7 +33,7 @@ set msvcnames[!msvccount!]=%%a
 @IF NOT "%vsdump%"=="1" echo Available compile toolchains
 @IF %totalmsvc% GTR 0 FOR /L %%a IN (1,1,%totalmsvc%) do @(
 @IF NOT "%vsdump%"=="1" echo %%a.!msvcnames[%%a]! v!msvcversions[%%a]!
-@IF "%vsdump%"=="1" echo !msvcnames[%%a]! v!msvcversions[%%a]!
+@IF "%vsdump%"=="1" echo Enumerating C/C++ toolset for !msvcnames[%%a]! v!msvcversions[%%a]!
 @IF "%vsdump%"=="1" call "%devroot%\%projectname%\buildscript\modules\msvcpp.cmd" %%a
 )
 @IF NOT "%vsdump%"=="1" IF EXIST "%msysloc%" echo %totaltoolchains%. MSYS2 Mingw-w64
