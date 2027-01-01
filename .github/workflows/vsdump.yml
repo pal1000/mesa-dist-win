@@ -8,11 +8,11 @@ jobs:
     runs-on: windows-11-arm
 
     steps:
-      - name: Checkout Files
-      - uses: actions/checkout@v7
+    - name: Checkout Files
+      uses: actions/checkout@v7
         with:
           path: mesa-dist-win
 
-      - name: Dump VS
-        shell: cmd
-        run: mesa-dist-win\buildscript\build.cmd vsdump
+    - name: Dump VS
+      shell: cmd
+      run: mesa-dist-win\buildscript\build.cmd vsdump
