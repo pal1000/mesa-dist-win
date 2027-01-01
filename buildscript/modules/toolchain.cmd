@@ -4,7 +4,7 @@
 @set msvcver=null
 @set msvcname=null
 @set vswhere="%ProgramFiles%
-@IF /I %PROCESSOR_ARCHITECTURE%==AMD64 set vswhere=%vswhere% (x86)
+@IF /I NOT %PROCESSOR_ARCHITECTURE%==X86 set vswhere=%vswhere% (x86)
 @set vswhere=%vswhere%\Microsoft Visual Studio\Installer\vswhere.exe"
 
 :findcompilers
