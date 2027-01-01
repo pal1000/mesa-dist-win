@@ -53,7 +53,7 @@
 @call "%devroot%\%projectname%\buildscript\modules\winsdkloc.cmd"
 @call "%devroot%\%projectname%\buildscript\modules\winsdk.cmd"
 @rem call "%devroot%\%projectname%\buildscript\modules\wdk.cmd"
-@IF "%vsdump%"=="1" for /f tokens^=2* %%a IN ('dir ^| find "free") DO @echo Storage^: %%a %%b
+@IF "%vsdump%"=="1" for /f tokens^=2* %%a IN ('dir ^| find "free"') DO @echo Storage^: %%a %%b
 @IF "%vsdump%"=="1" exit /b 0
 
 @rem Version control
