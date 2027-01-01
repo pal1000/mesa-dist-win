@@ -25,8 +25,13 @@
 
 @rem Command line option to disable out of tree patches for Mesa3D
 @IF "%1"=="disableootpatch" set disableootpatch=1
+@IF "%2"=="disableootpatch" set disableootpatch=1
 @IF "%disableootpatch%"=="1" set TITLE=%TITLE% ^(out of tree patches disabled^)
 @IF "%disableootpatch%"=="1" TITLE %TITLE%
+
+@rem Dump Windows SDK, VS installations and toolsets
+@IF "%1"=="vsdump" set vsdump=1
+@IF "%2"=="vsdump" set vsdump=1
 
 @rem Default bot mode disabled
 @IF NOT defined botmode set botmode=0
@@ -42,12 +47,13 @@
 @call "%devroot%\%projectname%\buildscript\modules\toolchain.cmd"
 
 @rem MSVC: Select C/C++ toolset
-@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\msvcpp.cmd"
+@IF "%toolchain%"=="msvc" IF NOT "%vsdump%"=="1" call "%devroot%\%projectname%\buildscript\modules\msvcpp.cmd"
 
 @rem Locate Windows SDK even when building with MinGW
 @call "%devroot%\%projectname%\buildscript\modules\winsdkloc.cmd"
 @call "%devroot%\%projectname%\buildscript\modules\winsdk.cmd"
 @rem call "%devroot%\%projectname%\buildscript\modules\wdk.cmd"
+@IF "%vsdump%"=="1" exit /b 0
 
 @rem Version control
 @call "%devroot%\%projectname%\buildscript\modules\git.cmd"

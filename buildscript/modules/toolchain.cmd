@@ -30,10 +30,15 @@ set msvcnames[!msvccount!]=%%a
 )
 @if %botmode% LEQ 0 cls
 @if %botmode% GTR 0 echo.
-@echo Available compile toolchains
-@IF %totalmsvc% GTR 0 FOR /L %%a IN (1,1,%totalmsvc%) do @echo %%a.!msvcnames[%%a]! v!msvcversions[%%a]!
-@IF EXIST "%msysloc%" echo %totaltoolchains%. MSYS2 Mingw-w64
-@echo.
+@IF NOT "%vsdump%"=="1" echo Available compile toolchains
+@IF %totalmsvc% GTR 0 FOR /L %%a IN (1,1,%totalmsvc%) do @(
+@IF NOT "%vsdump%"=="1" echo %%a.!msvcnames[%%a]! v!msvcversions[%%a]!
+@IF "%vsdump%"=="1" echo !msvcnames[%%a]! v!msvcversions[%%a]!
+@IF "%vsdump%"=="1" call "%devroot%\%projectname%\buildscript\modules\msvcpp.cmd" %%a
+)
+@IF NOT "%vsdump%"=="1" IF EXIST "%msysloc%" echo %totaltoolchains%. MSYS2 Mingw-w64
+@IF NOT "%vsdump%"=="1" echo.
+@IF "%vsdump%"=="1" exit /b
 
 @rem Select toolchain
 @if %botmode% LEQ 0 set selecttoolchain=0

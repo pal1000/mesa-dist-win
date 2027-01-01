@@ -2,7 +2,8 @@
 - Unattended configuration cleanup;
 - Unattended mode: Finalize artifacts creation;
 - Unattended mode: Do not clear screen when listing installed toolchains;
-- Throttle/default: Take available RAM into consideration.
+- Throttle/default: Take available RAM into consideration;
+- Immplement a Visual Studio installations dump tool.
 ### Distribution packager
 - Unattended mode: Avoid mesarev undefined variable warning.
 # 26.3.3

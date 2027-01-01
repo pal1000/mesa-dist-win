@@ -1,12 +1,18 @@
 @setlocal ENABLEDELAYEDEXPANSION
 @set msvcpp=0
-@for /f delims^= %%a IN ('dir /B /A^:D %vsenv:~0,-30%Tools\MSVC" 2^>nul') Do @IF EXIST %vsenv:~0,-30%Tools\MSVC\%%a\bin\" (
+@IF NOT "%1"=="" set msvccount=0
+@IF NOT "%1"=="" for /F delims^=^ eol^= %%a IN ('%vswhere% -prerelease -products * -property installationPath 2^>^&1') do @(
+@set /a msvccount+=1
+IF "!msvccount!"=="%1" set vsenv="%%a\VC\Auxiliary\Build\vcvarsall.bat"
+)
+@IF EXIST %vsenv% for /f delims^= %%a IN ('dir /B /A^:D %vsenv:~0,-30%Tools\MSVC" 2^>nul') Do @IF EXIST %vsenv:~0,-30%Tools\MSVC\%%a\bin\" (
 @set /a msvcpp+=1
-@if !msvcpp! EQU 1 echo Select Visual Studio C/C++ toolset:
+@IF NOT "%vsdump%"=="1" if !msvcpp! EQU 1 echo Select Visual Studio C/C++ toolset:
 @echo !msvcpp!. %%a
-@set msvcpp[!msvcpp!]=%%a
+@IF NOT "%vsdump%"=="1" set msvcpp[!msvcpp!]=%%a
 )
 @if %msvcpp% GTR 0 echo.
+@IF "%vsdump%"=="1" exit /b
 @if %msvcpp% GTR 0 echo Note: Visual Studio C/C++ toolset 14.50 and newer dropped Windows 7/Server 2008 R2 support - https://github.com/pal1000/mesa-dist-win/issues/233.
 
 :selectvcpp
