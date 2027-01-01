@@ -15,4 +15,4 @@ jobs:
 
       - name: Dump VS
         shell: cmd
-         run: mesa-dist-win\buildscript\build.cmd vsdump
+        run: mesa-dist-win\buildscript\build.cmd vsdump
