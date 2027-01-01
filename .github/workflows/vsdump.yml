@@ -12,5 +12,6 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Dump VS
+        working-directory: ${{env.GITHUB_WORKSPACE}}
         shell: cmd
         run: buildscript/build.cmd vsdump
