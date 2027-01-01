@@ -11,5 +11,4 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: vsdump
-    shell: cmd
     run: call buildscript/build.cmd vsdump
