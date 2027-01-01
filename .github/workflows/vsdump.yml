@@ -10,7 +10,9 @@ jobs:
     steps:
       - name: Checkout Files
       - uses: actions/checkout@v7
+        with:
+          path: mesa-dist-win
 
       - name: Dump VS
-        working-directory: ${{env.GITHUB_WORKSPACE}}
-         run: ./buildscript/build.cmd vsdump
+        shell: cmd
+         run: mesa-dist-win\buildscript\build.cmd vsdump
