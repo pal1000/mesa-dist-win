@@ -7,9 +7,9 @@ jobs:
   build:
     runs-on: windows-11-arm
 
-steps:
-- uses: actions/checkout@v7
+    steps:
+    - uses: actions/checkout@v7
 
-- name: vsdump
-
-- run: call buildscript/build.cmd vsdump
+    - name: vsdump
+    shell: cmd
+    run: call buildscript/build.cmd vsdump
