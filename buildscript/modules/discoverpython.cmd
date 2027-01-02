@@ -14,7 +14,8 @@
 @if %%g LSS %1 set goodpython=0
 @if %%g EQU %1 if %%h LSS %2 set goodpython=0
 @IF !goodpython!==1 set /a pythontotal+=1
-@IF !pythontotal!==1 echo Select Python installation
+@IF !pythontotal!==1 IF NOT "%buildmachineinfo%"=="1" echo Select Python installation
+@IF !pythontotal!==1 IF "%buildmachineinfo%"=="1" echo Listing Python installations
 @IF !goodpython!==1 echo !pythontotal!. %%a
 @IF !goodpython!==1 set pyl[!pythontotal!]=%%c%%d%%e
 )
@@ -49,6 +50,7 @@
 @GOTO loadpypath
 
 :nopylauncher
+@IF "%buildmachineinfo%"=="1" exit /b 0
 @rem Remove Python UWP loader from PATH (see https://github.com/pal1000/mesa-dist-win/issues/23)
 @SET PATH=!PATH:;%LOCALAPPDATA%\Microsoft\WindowsApps=!
 @rem Missing Python launcher fallback code path.

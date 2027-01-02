@@ -53,10 +53,17 @@
 @call "%devroot%\%projectname%\buildscript\modules\winsdkloc.cmd"
 @call "%devroot%\%projectname%\buildscript\modules\winsdk.cmd"
 @rem call "%devroot%\%projectname%\buildscript\modules\wdk.cmd"
+
+@rem If using MSVC search for Python. State tracking is pointless as it is loaded once and we are done. Hard fail if missing.
+@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\discoverpython.cmd" 3 10
+
 @IF "%buildmachineinfo%"=="1" for /f tokens^=3* %%a IN ('dir ^| find "free"') DO @echo Storage^: %%a %%b
 @IF "%buildmachineinfo%"=="1" echo.
-@IF "%buildmachineinfo%"=="1" dir "%~dp0..\..\
+@IF "%buildmachineinfo%"=="1" REG QUERY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall /s /d /f MSYS2
 @IF "%buildmachineinfo%"=="1" exit /b 0
+
+@rem If using MSVC search for Python packages. Install missing packages automatically. Ask to do an update to all packages.
+@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\pythonpackages.cmd"
 
 @rem Version control
 @call "%devroot%\%projectname%\buildscript\modules\git.cmd"
@@ -66,12 +73,6 @@
 
 @rem Select between legacy and current LLVM version, always use current with MinGW
 @call "%devroot%\%projectname%\buildscript\modules\selectllvm.cmd"
-
-@rem If using MSVC search for Python. State tracking is pointless as it is loaded once and we are done. Hard fail if missing.
-@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\discoverpython.cmd" 3 10
-
-@rem If using MSVC search for Python packages. Install missing packages automatically. Ask to do an update to all packages.
-@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\pythonpackages.cmd"
 
 @rem Build throttle.
 @call "%devroot%\%projectname%\buildscript\modules\throttle.cmd"

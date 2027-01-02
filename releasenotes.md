@@ -3,9 +3,8 @@
 - Unattended mode: Finalize artifacts creation;
 - Unattended mode: Do not clear screen when listing installed toolchains;
 - Throttle/default: Take available RAM into consideration;
-- Immplement a Visual Studio installations dump tool;
+- Immplement a build machine info dump tool;
 - ARM64: Fix locating Visual Studio installer;
-- vsdump tool: Get free space.
 ### Distribution packager
 - Unattended mode: Avoid mesarev undefined variable warning.
 ### Github actions
