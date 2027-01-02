@@ -55,7 +55,8 @@
 @rem call "%devroot%\%projectname%\buildscript\modules\wdk.cmd"
 
 @rem If using MSVC search for Python. State tracking is pointless as it is loaded once and we are done. Hard fail if missing.
-@IF %toolchain%==msvc call "%devroot%\%projectname%\buildscript\modules\discoverpython.cmd" 3 10
+@IF "%toolchain%"=="msvc" call "%devroot%\%projectname%\buildscript\modules\discoverpython.cmd" 3 10
+@IF "%buildmachineinfo%"=="1" call "%devroot%\%projectname%\buildscript\modules\discoverpython.cmd" 3 10
 
 @IF "%buildmachineinfo%"=="1" for /f tokens^=3* %%a IN ('dir ^| find "free"') DO @echo Storage^: %%a %%b
 @IF "%buildmachineinfo%"=="1" echo.
