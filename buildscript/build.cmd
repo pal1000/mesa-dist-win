@@ -60,7 +60,7 @@
 
 @IF "%buildmachineinfo%"=="1" for /f tokens^=3* %%a IN ('dir ^| find "free"') DO @echo Storage^: %%a %%b
 @IF "%buildmachineinfo%"=="1" echo.
-@IF "%buildmachineinfo%"=="1" REG QUERY HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall /s /d /f MSYS2
+@IF "%buildmachineinfo%"=="1" REG QUERY HKEY_CURRENT_USER /s /d /f MSYS2
 @IF "%buildmachineinfo%"=="1" exit /b 0
 
 @rem If using MSVC search for Python packages. Install missing packages automatically. Ask to do an update to all packages.
