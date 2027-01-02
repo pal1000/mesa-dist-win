@@ -7,12 +7,12 @@ IF "!msvccount!"=="%1" set vsenv="%%a\VC\Auxiliary\Build\vcvarsall.bat"
 )
 @IF EXIST %vsenv% for /f delims^= %%a IN ('dir /B /A^:D %vsenv:~0,-30%Tools\MSVC" 2^>nul') Do @IF EXIST %vsenv:~0,-30%Tools\MSVC\%%a\bin\" (
 @set /a msvcpp+=1
-@IF NOT "%vsdump%"=="1" if !msvcpp! EQU 1 echo Select Visual Studio C/C++ toolset:
+@IF NOT "%buildmachineinfo%"=="1" if !msvcpp! EQU 1 echo Select Visual Studio C/C++ toolset:
 @echo !msvcpp!. %%a
-@IF NOT "%vsdump%"=="1" set msvcpp[!msvcpp!]=%%a
+@IF NOT "%buildmachineinfo%"=="1" set msvcpp[!msvcpp!]=%%a
 )
 @if %msvcpp% GTR 0 echo.
-@IF "%vsdump%"=="1" exit /b
+@IF "%buildmachineinfo%"=="1" exit /b
 @if %msvcpp% GTR 0 echo Note: Visual Studio C/C++ toolset 14.50 and newer dropped Windows 7/Server 2008 R2 support - https://github.com/pal1000/mesa-dist-win/issues/233.
 
 :selectvcpp

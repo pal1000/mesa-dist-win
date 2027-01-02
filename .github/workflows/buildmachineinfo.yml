@@ -1,16 +1,16 @@
-name: vsdump
+name: buildmachineinfo
 
-on: 
+on:
   workflow_dispatch:
 
 jobs:
-  vsdump:
+  buildmachineinfo:
     runs-on: windows-11-arm
 
     steps:
     - name: Checkout Files
       uses: actions/checkout@v7
 
-    - name: Dump VS
+    - name: Dump build machine information
       shell: cmd
-      run: buildscript\build.cmd vsdump
+      run: buildscript\build.cmd buildmachineinfo
