@@ -24,6 +24,7 @@
 @IF %pythontotal%==0 echo.
 @IF %pythontotal%==0 GOTO nopylauncher
 @IF %pythontotal% GTR 0 echo.
+@IF "%buildmachineinfo%"=="1" exit /b 0
 
 :pyselect
 @call "%devroot%\%projectname%\bin\modules\prompt.cmd" pyselect "Select Python version by entering its index from the table above:"
